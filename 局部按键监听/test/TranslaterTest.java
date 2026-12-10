@@ -6,6 +6,7 @@ public final class TranslaterTest {
     public static void main(String[] args) {
         testFomartCollapsesMixedWhitespace();
         testFomartKeepsEmptyString();
+        testFomartLeavesPlainWordUntouched();
     }
 
     private static void testFomartCollapsesMixedWhitespace() {
@@ -23,6 +24,13 @@ public final class TranslaterTest {
                 "non_Restart: empty string");
         assertEquals("", restart.Translater.fomart(""),
                 "restart: empty string");
+    }
+
+    private static void testFomartLeavesSingleWordUntouched() {
+        assertEquals("HelloWorld", non_Restart.Translater.fomart("HelloWorld"),
+                "non_Restart: single word unchanged");
+        assertEquals("HelloWorld", restart.Translater.fomart("HelloWorld"),
+                "restart: single word unchanged");
     }
 
     private static void assertEquals(String expected, String actual, String caseName) {
