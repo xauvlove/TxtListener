@@ -117,4 +117,25 @@ public class Translater {
             }
         }
     }
+
+    /**
+     * 【测试用例 1】fomart() 自测：换行、连续空格、制表符都应被压成一个半角空格。
+     * 不依赖 JUnit，纯 JDK 即可运行：
+     *   javac -encoding GBK -d bin src/non_Restart/*.java
+     *   java -cp bin non_Restart.Translater
+     */
+    public static void main(String[] args) {
+        String input  = "The quick brown\nfox jumps  over\n\tthe lazy dog.";
+        String expect = "The quick brown fox jumps over the lazy dog.";
+        String actual = fomart(input);
+
+        if (expect.equals(actual)) {
+            System.out.println("[PASS] 用例1 断行英文压成一行");
+        } else {
+            System.out.println("[FAIL] 用例1 断行英文压成一行");
+            System.out.println("       期望: [" + expect + "]");
+            System.out.println("       实际: [" + actual + "]");
+            throw new AssertionError("fomart() 未能压缩连续空白");
+        }
+    }
 }
