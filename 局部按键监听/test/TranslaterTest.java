@@ -6,7 +6,7 @@ public final class TranslaterTest {
     public static void main(String[] args) {
         testFomartCollapsesMixedWhitespace();
         testFomartKeepsEmptyString();
-        testFomartLeavesPlainWordUntouched();
+        testFomartLeavesSingleWordUntouched();
     }
 
     private static void testFomartCollapsesMixedWhitespace() {
